@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf-8>
+<style>
+body{width:300px;padding:18px;background:#132035;color:#eef6ff;font:14px Segoe UI;margin:0}
+small{color:#70dfcd;font-weight:700;letter-spacing:2px}
+h2{font-size:18px;overflow-wrap:anywhere}
+div{display:flex;gap:12px}label{flex:1}
+select,button{width:100%;padding:10px;border-radius:8px;border:0;margin-top:7px;font:inherit;background:#283952;color:white}
+button{margin-top:18px;background:#70dfcd;color:#102436;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}p{color:#bfcee2;overflow-wrap:anywhere}
+</style>
+<small>VideoDownloader</small> <span id="version"></span>
+<section id="update" hidden style="margin-top:12px"><span id="update-version"></span><button id="install-update" type="button">Update</button><a style="color:#70dfcd" target="_blank" rel="noopener noreferrer" href="https://dennis-tech.com/software/videodownloader/">Download installer</a></section>
+<h2></h2><div><label><span id="quality-label">Format</span><select id="quality"></select></label>
+<label>Parallel fragments<select id="threads"></select></label></div>
+<button id="download" disabled>Save to Downloads</button><p role=status></p>
+<section id="progress-area" hidden aria-live="polite"><span id="progress-label"></span><progress id="progress" max="100" aria-label="Current stream download progress"></progress><span id="progress-details"></span></section>
+<style>#progress-area{color:#bfcee2;font-size:13px;line-height:1.5}#progress{display:block;width:100%;height:12px;margin:7px 0;accent-color:#70dfcd}#progress-details{display:block}</style>
+<div><button id="test">Test helper</button><button id="logs">Download log</button></div>
+<button id="refresh" type="button" disabled title="Reload VideoDownloader from the installed files"><span aria-hidden="true">&#10227;</span> Refresh App</button>
+<style>#refresh{margin-top:8px;background:transparent;color:#70dfcd;border:1px solid #39576a;padding:7px}
+#refresh span{font-size:18px;vertical-align:middle}
+#refresh:hover:enabled{background:#20394b}
+#test,#logs{margin-top:2px;background:#283952;color:#eef6ff;padding:9px 4px;font-size:13px}</style>
+<script src="popup.js"></script>
+

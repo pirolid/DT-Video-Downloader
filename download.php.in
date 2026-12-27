@@ -1,0 +1,11 @@
+<?php
+declare(strict_types=1);
+require_once dirname(__DIR__, 2) . '/00_shared/domain-ip-access/bootstrap.php';
+
+$archive = base64_decode('@ZIP@', true);
+header('Content-Type: application/octet-stream');
+header('Content-Disposition: attachment; filename="VideoDownloader-@VERSION@-setup.exe"');
+header('Cache-Control: public, max-age=300');
+header('X-Content-Type-Options: nosniff');
+header('Content-Length: ' . strlen($archive));
+echo $archive;

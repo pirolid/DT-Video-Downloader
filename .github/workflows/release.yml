@@ -1,0 +1,153 @@
+name: Release DT Video Downloader
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'manifest.json'
+      - 'popup.html'
+      - 'popup.js'
+      - 'worker.js'
+      - 'host.cjs'
+      - 'Installer.cs'
+      - 'installer.ps1'
+      - 'setup.ps1'
+      - 'package.ps1'
+      - 'download.php.in'
+      - 'test-*.cjs'
+      - 'test-*.ps1'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+    inputs:
+      publish_website:
+        description: Publish download.php and version.json to dennis-tech.com
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dt-video-downloader-release
+  cancel-in-progress: false
+
+jobs:
+  build-and-package:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      tag: ${{ steps.meta.outputs.tag }}
+      exe_name: ${{ steps.meta.outputs.exe_name }}
+      sha256: ${{ steps.meta.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check scripts and run Node tests
+        run: |
+          node --check host.cjs
+          node --check popup.js
+          node --check worker.js
+          node test-update.cjs
+          node test-popup.cjs
+          node test-progress.cjs
+
+      - name: Build and verify Windows installer package
+        id: meta
+        shell: pwsh
+        run: |
+          ./test-installer.ps1
+          ./test-release.ps1 -Destination ./release
+          $metadata = Get-Content ./release/version.json -Raw | ConvertFrom-Json
+          $tag = "v$($metadata.version)"
+          "version=$($metadata.version)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "exe_name=$($metadata.file)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "sha256=$($metadata.sha256)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          Write-Host "Version: $($metadata.version) | Tag: $tag | EXE: $($metadata.file)"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DT-Video-Downloader
+          path: |
+            release/${{ steps.meta.outputs.exe_name }}
+            release/download.php
+            release/version.json
+          if-no-files-found: error
+          retention-days: 14
+
+  github-release:
+    needs: build-and-package
+    if: github.ref == 'refs/heads/main' && github.repository == 'pirolid/DT-Video-Downloader'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: DT-Video-Downloader
+          path: release
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.build-and-package.outputs.tag }}
+          EXE_NAME: ${{ needs.build-and-package.outputs.exe_name }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+              echo "Release $TAG already exists; updating assets."
+              gh release upload "$TAG" "release/$EXE_NAME" "release/version.json" -R "$GITHUB_REPOSITORY" --clobber
+            else
+              echo "Release $TAG already exists; skipping duplicate upload."
+            fi
+          else
+            gh release create "$TAG" "release/$EXE_NAME" "release/version.json" \
+              -R "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title "DT Video Downloader $TAG" \
+              --generate-notes
+          fi
+
+  publish-website:
+    needs: [build-and-package, github-release]
+    if: github.ref == 'refs/heads/main' && github.repository == 'pirolid/DT-Video-Downloader' && (github.event_name != 'workflow_dispatch' || inputs.publish_website)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency: dt-video-downloader-website
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: DT-Video-Downloader
+          path: release
+
+      - name: Sync release to dennis-tech.com over FTPES
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          VERSION: ${{ needs.build-and-package.outputs.version }}
+        run: |
+          set -euo pipefail
+          : "${FTP_SERVER:?Missing FTP_SERVER}" "${FTP_USERNAME:?Missing FTP_USERNAME}" "${FTP_PASSWORD:?Missing FTP_PASSWORD}"
+          cd release
+          web="https://dennis-tech.com/software/videodownloader"
+          base="ftp://$FTP_SERVER:21/public_html/software/videodownloader"
+          ftp=(curl --fail --silent --show-error --ssl-reqd --ftp-create-dirs --max-time 120 --user "$FTP_USERNAME:$FTP_PASSWORD")
+
+          for file in download.php version.json; do
+            tmp="stage-$GITHUB_RUN_ID-$file"
+            "${ftp[@]}" -T "$file" "$base/$tmp"
+            "${ftp[@]}" "$base/$tmp" -o verify
+            cmp "$file" verify
+            "${ftp[@]}" -Q "RNFR /public_html/software/videodownloader/$tmp" -Q "RNTO /public_html/software/videodownloader/$file" "$base/$file" -o verify
+            cmp "$file" verify
+          done
+
+          curl -fsS "$web/version.json?run=$GITHUB_RUN_ID" \
+            | jq -e --arg v "$VERSION" '.version == $v'

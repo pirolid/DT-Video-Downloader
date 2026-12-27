@@ -1,0 +1,6 @@
+release/
+*.exe
+*.zip
+*.log
+download.php
+version.json

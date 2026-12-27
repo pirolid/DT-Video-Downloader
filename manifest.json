@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "VideoDownloader",
+  "version": "0.2.1",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuMY0orzMOONUIdNDv1bi250GIid6eHR0b2vlUi4tM89aGTsapmGkgrVXPtoyoPkK7mXOj7CChgO/BqXMNcrMuF4LsS6HDVo/FAKrR/Mjdmg4hvHo9rf6IErM+hsOTDtCAeaohGWIjdZM0UhfArlYwgrVSTKo316V2uxJgQRpu3dRv8b+aq3l5X462s4ROGokbVTZbJ6vuBomlydtYMXOLPVg7onz5/PVdeb+AL9aU79NlPxshmlbx93uScPuytSeadbgguD7nsnuPEhNKVRG0acV2byK6x+g5XLaWm7ZeMtaZKayxbBvm+tcqJUdti6ekjA4cGz0hqyhAvJDpQIhEQIDAQAB",
+  "permissions": [
+    "activeTab",
+    "nativeMessaging",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "host_permissions": [
+    "https://dennis-tech.com/*"
+  ]
+}
