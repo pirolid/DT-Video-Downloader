@@ -23,7 +23,11 @@ A Chrome extension for Windows 11 to save authorized YouTube videos (up to 4K) o
 
 ## Updating
 
-The popup checks for new versions automatically. When an update is available, click **Auto Install Update** to download, verify, and install it, or download the latest installer from the link above.
+**Auto Install Update** requires the local Windows helper. Install it once by running the DT Video Downloader setup from the download page above.
+
+When a new version is available, **Auto Install Update** appears below the version in the popup. Click it to install the update and reload the extension.
+
+If the helper is unavailable, accept the installer download prompt and run the downloaded setup file. **Manual Update** also downloads the setup file.
 
 ## Notes
 

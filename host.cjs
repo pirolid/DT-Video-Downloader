@@ -42,7 +42,7 @@ process.stdin.on('data',chunk=>{
   if(size>6000000)throw Error('Invalid request size')
   if(buf.length<4+size)return
   process.stdin.pause()
-  const {id,q,n,test,install,action}=JSON.parse(buf.subarray(4,4+size))
+  const {id,q,test,install,action}=JSON.parse(buf.subarray(4,4+size))
   if(install) {
    if(typeof install.data!=='string'||typeof install.sha256!=='string'||!/^[a-f0-9]{64}$/.test(install.sha256)) return send('Invalid update package.')
    const bytes=Buffer.from(install.data,'base64')
@@ -61,7 +61,7 @@ process.stdin.on('data',chunk=>{
   if(test!==true&&(typeof id!=='string'||!/^[\w-]{11}$/.test(id)))return send('Invalid video.')
   const audioOnly=['mp3-high','mp3-medium','wav'].includes(q)
   const videoQuality=typeof q==='string'&&/^(0|[1-9]\d{0,3})$/.test(q)&&Number(q)<=4320
-  if(test!==true&&action!=='formats'&&((!audioOnly&&!videoQuality)||!['1','2','3','4','5','6','7','8'].includes(n)))return send('Invalid download options.')
+  if(test!==true&&action!=='formats'&&!audioOnly&&!videoQuality)return send('Invalid download options.')
   const root=path.join(process.env.LOCALAPPDATA,'Microsoft','WinGet','Packages')
   const pkg=name=>path.join(root,name+'_Microsoft.Winget.Source_8wekyb3d8bbwe')
   const ff=pkg('yt-dlp.FFmpeg')
@@ -121,12 +121,12 @@ process.stdin.on('data',chunk=>{
   const child=spawn(path.join(pkg('yt-dlp.yt-dlp'),'yt-dlp.exe'),[
    '--ignore-config','--no-playlist','--no-overwrites','--abort-on-unavailable-fragments',
    '--match-filters','!is_live','--newline','--progress','--progress-delta','1','--no-color',
-   '--encoding','utf-8','--progress-template','download:VDPROGRESS:%(progress)j','-N',n,...formatArgs,
+   '--encoding','utf-8','--progress-template','download:VDPROGRESS:%(progress)j','-N','4',...formatArgs,
    '-o',filename,'--print','after_move:FILE=%(filepath)s',
    '--no-simulate','https://www.youtube.com/watch?v='+id
   ],{cwd,windowsHide:true})
   let file='',error='',previousSample=null
-  event('yt-dlp started')
+  event('yt-dlp started',{fragmentConcurrency:4})
   send('Preparing download…',false)
   child.on('error',e=>{error='Could not start yt-dlp';event('spawn',{code:e.code})})
   for(const stream of [child.stdout,child.stderr]){

@@ -1,25 +1,38 @@
 <!doctype html><meta charset=utf-8>
 <style>
-body{width:300px;padding:18px;background:#132035;color:#eef6ff;font:14px Segoe UI;margin:0}
-small{color:#70dfcd;font-weight:700;letter-spacing:2px}
-h2{font-size:18px;overflow-wrap:anywhere}
-div{display:flex;gap:12px}label{flex:1}
+*{box-sizing:border-box}
+body{width:320px;padding:12px;background:#132035;color:#eef6ff;font:14px Segoe UI;margin:0}
+header{position:relative;text-align:center;padding:4px 36px 8px}
+.brand{color:#70dfcd;font-size:15px;font-weight:750}
+.links{display:flex;justify-content:center;gap:10px;margin-top:5px;font-size:12px}
+a{color:#bfcee2}
+.card{padding:12px;margin-top:8px;border-radius:10px;background:#283952}
+h2{font-size:16px;overflow-wrap:anywhere;margin:0 0 10px}
+label{display:block}
 select,button{width:100%;padding:10px;border-radius:8px;border:0;margin-top:7px;font:inherit;background:#283952;color:white}
-button{margin-top:18px;background:#70dfcd;color:#102436;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5}p{color:#bfcee2;overflow-wrap:anywhere}
+select{background:#132035}
+button{background:#70dfcd;color:#102436;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}p{margin:9px 0 0;color:#bfcee2;overflow-wrap:anywhere;font-size:12px}
+details{margin-top:10px;border:1px solid #39576a;border-radius:8px}
+summary{padding:7px 10px;cursor:pointer}
+.actions{display:flex;gap:6px;padding:0 6px 6px}
+#update{text-align:center;font-size:12px;margin:4px 0 10px}
+#update a{display:inline-block;margin-top:5px}
 </style>
-<header style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
- <div style="display:block"><small>DT Video Downloader</small><br><a id="version" style="color:#bfcee2" target="_blank" rel="noopener noreferrer"></a></div>
+<header>
+ <div class="brand">DT Video Downloader</div>
+ <div class="links"><a href="https://github.com/pirolid/DT-Video-Downloader/blob/main/README.md#updating" target="_blank" rel="noopener noreferrer">Instructions</a><a id="version" target="_blank" rel="noopener noreferrer"></a></div>
  <button id="refresh" type="button" disabled title="Refresh App" aria-label="Refresh App"><span aria-hidden="true">&#10227;</span></button>
 </header>
-<section id="update" hidden style="margin-top:12px"><span id="update-version"></span><button id="install-update" type="button">Auto Install Update</button><a style="color:#70dfcd" target="_blank" rel="noopener noreferrer" href="https://dennis-tech.com/software/videodownloader/download.php">Manual Update</a></section>
-<h2></h2><div><label><span id="quality-label">Format</span><select id="quality"></select></label>
-<label>Parallel fragments<select id="threads"></select></label></div>
+<section id="update" hidden><span id="update-version"></span><button id="install-update" type="button">Auto Install Update</button><a target="_blank" rel="noopener noreferrer" href="https://dennis-tech.com/software/videodownloader/download.php">Manual Update</a></section>
+<section class="card">
+<h2></h2><div><label><span id="quality-label">Format</span><select id="quality"></select></label></div>
 <button id="download" disabled>Save to Downloads</button><p role=status></p>
 <section id="progress-area" hidden aria-live="polite"><span id="progress-label"></span><progress id="progress" max="100" aria-label="Current stream download progress"></progress><span id="progress-details"></span></section>
 <style>#progress-area{color:#bfcee2;font-size:13px;line-height:1.5}#progress{display:block;width:100%;height:12px;margin:7px 0;accent-color:#70dfcd}#progress-details{display:block}</style>
-<div><button id="test">Update Helper Test</button><button id="logs">Download log</button></div>
-<style>#refresh{margin:0;width:32px;height:32px;flex:none;background:transparent;color:#70dfcd;border:1px solid #39576a;padding:0}
+</section>
+<details><summary>Options</summary><div class="actions"><button id="test">Update Helper Test</button><button id="logs">Download log</button></div></details>
+<style>#refresh{position:absolute;right:0;top:0;margin:0;width:32px;height:32px;background:transparent;color:#70dfcd;border:1px solid #39576a;padding:0}
 #refresh span{font-size:18px;vertical-align:middle}
 #refresh:hover:enabled{background:#20394b}
 #test,#logs{margin-top:2px;background:#283952;color:#eef6ff;padding:9px 4px;font-size:13px}</style>

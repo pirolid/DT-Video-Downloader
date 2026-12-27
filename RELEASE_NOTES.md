@@ -1,5 +1,11 @@
 # DT Video Downloader release notes
 
+## v0.2.3 Beta
+
+- Added a compact download card with a centered title, a link to the setup instructions, and an Options menu for the helper test and logs.
+
+- Simplified the download menu by moving fragment concurrency into the downloader. Supported streams use up to four parallel fragments.
+
 ## v0.2.2 Beta
 
 - Standardized the DT Video Downloader name across the extension and installer.

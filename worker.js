@@ -85,7 +85,7 @@ chrome.runtime.onMessage.addListener((request,sender,respond)=>{
  const log={
   started:new Date().toISOString(),version:chrome.runtime.getManifest().version,
   extensionId:chrome.runtime.id,host:'dt.video',browser:navigator.userAgent,
-  action:request.test?'test':'download',height:request.q,fragments:request.n
+  action:request.test?'test':'download',height:request.q
  }
  const session=chrome.storage.session
  session.set({busy:true,status:request.test?'Testing helper…':'Preparing download…',progress:null})

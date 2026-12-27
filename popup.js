@@ -1,5 +1,5 @@
 const button=document.querySelector("#download"), statusLine=document.querySelector("p")
-const quality=document.querySelector("#quality"), threads=document.querySelector("#threads")
+const quality=document.querySelector("#quality")
 const audioChoices=[
  ['MP3 (320 kbps)','mp3-high'],
  ['MP3 (192 kbps)','mp3-medium'],
@@ -19,8 +19,6 @@ function setQualities(heights,preferred){
 }
 const fallback=[2160,1440,1080,720,480,360]
 setQualities(fallback,'1080')
-for(let n=1;n<=8;n++)threads.add(new Option(String(n),String(n)))
-threads.value='4'
 const test=document.querySelector('#test'), logs=document.querySelector('#logs')
 const progressArea=document.querySelector('#progress-area'), progressBar=document.querySelector('#progress')
 const progressLabel=document.querySelector('#progress-label'), progressDetails=document.querySelector('#progress-details')
@@ -95,9 +93,8 @@ chrome.tabs.query({active:true,currentWindow:true}).then(async ([tab])=>{
   if(/^[\w-]{11}$/.test(v||"")) id=v
  }
  document.querySelector("h2").textContent=id?tab.title.replace(/ - YouTube$/,""):"Choose a video"
- const prefs=await chrome.storage.local.get(['q','n'])
+ const prefs=await chrome.storage.local.get('q')
  quality.value=prefs.q||"1080"
- threads.value=prefs.n||"4"
  checkingQualities=!!id
  refresh()
  if(id){
@@ -112,14 +109,14 @@ chrome.tabs.query({active:true,currentWindow:true}).then(async ([tab])=>{
 })
 button.onclick=()=>{
  button.disabled=true
- const prefs={q:quality.value,n:threads.value}
+ const prefs={q:quality.value}
  chrome.storage.local.set(prefs)
  chrome.runtime.sendMessage({id,...prefs})
 }
 
 const currentVersion = chrome.runtime.getManifest().version
 const versionLink=document.querySelector("#version")
-versionLink.textContent=currentVersion+" Beta"
+versionLink.textContent=currentVersion+" Release Notes"
 versionLink.href="https://github.com/pirolid/DT-Video-Downloader/blob/v"+currentVersion+"/RELEASE_NOTES.md"
 async function checkForUpdate() {
   try {
