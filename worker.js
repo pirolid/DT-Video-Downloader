@@ -70,10 +70,10 @@ chrome.runtime.onMessage.addListener((request,sender,respond)=>{
     port.onDisconnect.addListener(async()=>{
      if(done)return
      done=true
-     const error='Helper unavailable. Download and run the installer from the website.'
+     const error='Update helper unavailable. Install or repair it to use automatic updates.'
      busy=false
      await chrome.storage.session.set({busy:false,status:error})
-     respond({ok:false,error})
+     respond({ok:false,error,helperUnavailable:true})
     })
     port.postMessage({install:{sha256:metadata.sha256,data:btoa(binary)}})
    }catch(e){busy=false;await chrome.storage.session.set({busy:false,status:e.message});respond({ok:false,error:e.message})}
@@ -106,8 +106,8 @@ chrome.runtime.onMessage.addListener((request,sender,respond)=>{
  }
  function failed(reason){
   const message=/not found|forbidden|failed to start/i.test(reason)
-   ?'Chrome cannot open the Windows helper. Run setup.ps1 in the extracted VideoDownloader folder, reload the extension, then click Test helper.'
-   :'The Windows helper stopped. Click Test helper or download the log.'
+   ?'Chrome cannot open the Windows helper. Run the DT Video Downloader installer, reload the extension, then click Update Helper Test.'
+   :'The Windows helper stopped. Click Update Helper Test or download the log.'
   finish(message,'connection failed',{reason:reason.replace(/[A-Za-z]:\\.*/g,'[path]').slice(0,300)})
  }
  const timer=setTimeout(()=>failed('No helper response within 60 seconds'),60000)

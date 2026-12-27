@@ -34,7 +34,13 @@ const reloadApp=document.querySelector('#refresh')
 const updateButton=document.querySelector('#install-update')
 updateButton.onclick=async()=>{
  updateButton.disabled=true
- try{await chrome.runtime.sendMessage({action:'update'})}
+ try{
+  const result=await chrome.runtime.sendMessage({action:'update'})
+  if(result?.helperUnavailable){
+   const install=globalThis.confirm('The DT Video Downloader helper is unavailable. Download its installer now? Open the downloaded setup file to install or repair the helper.')
+   if(install)await chrome.tabs.create({url:'https://dennis-tech.com/software/videodownloader/download.php'})
+  }
+ }
  catch{statusLine.textContent='Update could not start. Download the installer from the website.'}
  finally{updateButton.disabled=false}
 }
@@ -112,7 +118,9 @@ button.onclick=()=>{
 }
 
 const currentVersion = chrome.runtime.getManifest().version
-document.querySelector("#version").textContent = currentVersion + " Beta"
+const versionLink=document.querySelector("#version")
+versionLink.textContent=currentVersion+" Beta"
+versionLink.href="https://github.com/pirolid/DT-Video-Downloader/blob/v"+currentVersion+"/RELEASE_NOTES.md"
 async function checkForUpdate() {
   try {
     const response = await fetch("https://dennis-tech.com/software/videodownloader/version.json", {

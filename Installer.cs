@@ -26,7 +26,7 @@ class Installer {
    }
    return 0;
   } catch(Exception e) {
-   MessageBox.Show(e.Message,"VideoDownloader setup",MessageBoxButtons.OK,MessageBoxIcon.Error);
+   MessageBox.Show(e.Message,"DT Video Downloader setup",MessageBoxButtons.OK,MessageBoxIcon.Error);
    return 1;
   } finally {try {Directory.Delete(temp,true);} catch {}}
  }

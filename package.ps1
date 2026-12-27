@@ -12,7 +12,7 @@ try {
  $items=$names | ForEach-Object {Join-Path $PSScriptRoot $_}
  $zip=Join-Path $temp 'payload.zip'
  Compress-Archive -Path $items -DestinationPath $zip
- $exeName="VideoDownloader-$version-setup.exe"
+ $exeName="DT-Video-Downloader-$version-setup.exe"
  $exe=Join-Path $destPath $exeName
  $csc=Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
  $source=Join-Path $PSScriptRoot 'Installer.cs'
