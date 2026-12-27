@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'manifest.json'
+      - 'icon*.png'
       - 'popup.html'
       - 'popup.js'
       - 'worker.js'

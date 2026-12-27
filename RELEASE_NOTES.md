@@ -1,5 +1,9 @@
 # DT Video Downloader release notes
 
+## v0.2.4 Beta
+
+- Added the navy and teal Film frame icon to the Chrome toolbar and extension management page.
+
 ## v0.2.3 Beta
 
 - Added a compact download card with a centered title, a link to the setup instructions, and an Options menu for the helper test and logs.

@@ -13,7 +13,7 @@ try {
  Set-Content (Join-Path $yt 'yt-dlp.exe') 'test'
  Set-Content (Join-Path $deno 'deno.exe') 'test'
  Set-Content (Join-Path $ff 'ffmpeg.exe') 'test'
- foreach($name in 'manifest.json','popup.html','popup.js','worker.js','host.cjs','README.md') {
+ foreach($name in 'manifest.json','popup.html','popup.js','worker.js','host.cjs','README.md','icon16.png','icon32.png','icon48.png','icon128.png') {
   Set-Content (Join-Path $source $name) "first-$name"
  }
  Set-Content (Join-Path $source 'setup.ps1') 'Write-Output "Test registration"'

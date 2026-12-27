@@ -9,6 +9,7 @@ $temp=Join-Path ([IO.Path]::GetTempPath()) ("VideoDownloader-build-"+[guid]::New
 New-Item -ItemType Directory $temp | Out-Null
 try {
  $names='manifest.json','popup.html','popup.js','worker.js','README.md','host.cjs','setup.ps1','installer.ps1'
+ $names+='icon16.png','icon32.png','icon48.png','icon128.png'
  $items=$names | ForEach-Object {Join-Path $PSScriptRoot $_}
  $zip=Join-Path $temp 'payload.zip'
  Compress-Archive -Path $items -DestinationPath $zip

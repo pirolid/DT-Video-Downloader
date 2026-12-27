@@ -30,6 +30,7 @@ if (!(Test-Path $ytdlp) -or !(Test-Path $deno) -or !$ff) {
 }
 if (!(Test-Path $ytdlp) -or !(Test-Path $deno) -or !(Test-Path $ffroot)) {throw 'Required download tools were not installed. See installer.log.'}
 $names='manifest.json','popup.html','popup.js','worker.js','host.cjs','setup.ps1','README.md'
+$names+='icon16.png','icon32.png','icon48.png','icon128.png'
 $backup=Join-Path ([IO.Path]::GetTempPath()) ('VideoDownloader-backup-'+[guid]::NewGuid())
 New-Item -ItemType Directory -Path $backup | Out-Null
 $existing=@()

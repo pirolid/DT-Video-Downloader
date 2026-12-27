@@ -13,6 +13,7 @@ $stream=$assembly.GetManifestResourceStream('payload.zip')
 $zip=[IO.Compression.ZipArchive]::new($stream,[IO.Compression.ZipArchiveMode]::Read)
 try {
  $expected='manifest.json','popup.html','popup.js','worker.js','README.md','host.cjs','setup.ps1','installer.ps1'
+ $expected+='icon16.png','icon32.png','icon48.png','icon128.png'
  if (Compare-Object $expected $zip.Entries.FullName -CaseSensitive) {throw 'Unexpected installer contents.'}
  foreach ($entry in $zip.Entries) {
   $input=$entry.Open()
