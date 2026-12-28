@@ -2,6 +2,9 @@
 
 A Chrome extension for Windows 11 to save authorized YouTube videos (up to 4K) or extract audio (MP3 320 kbps, MP3 192 kbps, WAV) directly to your Windows Downloads folder.
 
+<img width="397" height="402" alt="image" src="https://github.com/user-attachments/assets/81f5d5a7-e1fc-44fe-a40d-89f94b43aeb9" />
+
+
 ## Download
 
 - Download page: <a href="https://dennis-tech.com/software/videodownloader/" target="_blank" rel="noopener noreferrer">https://dennis-tech.com/software/videodownloader/</a>
